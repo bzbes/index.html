@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zakaria Zallough — Elite Fitness & Health Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111010;
+    --card: #141414;
+    --border: rgba(201,168,76,0.18);
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-dim: rgba(201,168,76,0.12);
+    --white: #F5F0E8;
+    --muted: rgba(245,240,232,0.45);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: var(–sans);
+font-weight: 300;
+overflow-x: hidden;
+cursor: default;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+content: ‘’;
+position: fixed; inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘n’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘1’/%3E%3C/svg%3E”);
+opacity: 0.03;
+pointer-events: none;
+z-index: 9999;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(–black); }
+::-webkit-scrollbar-thumb { background: var(–gold); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 1.6rem 5vw;
+background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+backdrop-filter: blur(8px);
+border-bottom: 1px solid rgba(201,168,76,0.07);
+transition: background 0.4s;
+}
+.nav-logo {
+font-family: var(–serif);
+font-size: 1.35rem;
+font-weight: 600;
+letter-spacing: 0.04em;
+color: var(–white);
+text-decoration: none;
+}
+.nav-logo span { color: var(–gold); }
+.nav-links { display: flex; gap: 2.4rem; list-style: none; }
+.nav-links a {
+font-size: 0.78rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+transition: color 0.3s;
+position: relative;
+}
+.nav-links a::after {
+content: ‘’;
+position: absolute; bottom: -4px; left: 0; right: 0;
+height: 1px; background: var(–gold);
+transform: scaleX(0); transform-origin: left;
+transition: transform 0.35s ease;
+}
+.nav-links a:hover { color: var(–gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+padding: 0.55rem 1.5rem;
+border: 1px solid var(–gold);
+color: var(–gold);
+font-size: 0.75rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 0.3s, color 0.3s;
+font-family: var(–sans);
+}
+.nav-cta:hover { background: var(–gold); color: var(–black); }
+
+/* ── HERO ── */
+#hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+padding: 0 5vw;
+position: relative;
+overflow: hidden;
+}
+.hero-bg {
+position: absolute; inset: 0;
+background:
+radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 65%),
+radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+var(–black);
+}
+.hero-lines {
+position: absolute; inset: 0; pointer-events: none;
+background-image:
+linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+background-size: 80px 80px;
+mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-eyebrow {
+font-family: var(–sans);
+font-size: 0.7rem;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1.6rem;
+display: flex; align-items: center; gap: 0.8rem;
+animation: fadeUp 0.9s ease both;
+}
+.hero-eyebrow::before {
+content: ‘’; display: block;
+width: 32px; height: 1px;
+background: var(–gold);
+}
+h1 {
+font-family: var(–serif);
+font-size: clamp(3.5rem, 6vw, 6.5rem);
+font-weight: 300;
+line-height: 1.05;
+letter-spacing: -0.01em;
+color: var(–white);
+animation: fadeUp 0.9s 0.15s ease both;
+}
+h1 em {
+font-style: italic;
+color: var(–gold-light);
+display: block;
+}
+.hero-desc {
+margin-top: 1.8rem;
+font-size: 1rem;
+line-height: 1.75;
+color: var(–muted);
+max-width: 440px;
+animation: fadeUp 0.9s 0.3s ease both;
+}
+.hero-actions {
+display: flex; gap: 1.2rem; align-items: center;
+margin-top: 2.8rem;
+animation: fadeUp 0.9s 0.45s ease both;
+}
+.btn-primary {
+padding: 1rem 2.2rem;
+background: var(–gold);
+color: var(–black);
+font-family: var(–sans);
+font-size: 0.78rem;
+font-weight: 500;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 0.3s, transform 0.2s;
+display: inline-block;
+}
+.btn-primary:hover { background: var(–gold-light); transform: translateY(-2px); }
+.btn-ghost {
+font-size: 0.78rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+display: flex; align-items: center; gap: 0.6rem;
+transition: color 0.3s;
+}
+.btn-ghost:hover { color: var(–white); }
+.btn-ghost svg { width: 20px; height: 20px; }
+.hero-visual {
+position: relative; z-index: 2;
+display: flex; justify-content: center; align-items: center;
+animation: fadeIn 1.2s 0.3s ease both;
+}
+.hero-photo-wrap {
+position: relative;
+width: clamp(280px, 28vw, 420px);
+aspect-ratio: 3/4;
+}
+.hero-photo-wrap::before {
+content: ‘’;
+position: absolute;
+inset: -1px;
+background: linear-gradient(135deg, var(–gold) 0%, transparent 50%, var(–gold) 100%);
+clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+z-index: -1;
+}
+.hero-photo {
+width: 100%; height: 100%;
+background: linear-gradient(160deg, #1e1c17 0%, #0d0c09 100%);
+clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+display: flex; align-items: center; justify-content: center;
+overflow: hidden;
+}
+.hero-photo svg { width: 45%; opacity: 0.15; }
+.hero-badge {
+position: absolute;
+bottom: -1.5rem; left: -2rem;
+background: var(–card);
+border: 1px solid var(–border);
+padding: 1rem 1.4rem;
+display: flex; flex-direction: column; gap: 0.15rem;
+}
+.hero-badge .num {
+font-family: var(–serif);
+font-size: 2rem;
+font-weight: 600;
+color: var(–gold);
+line-height: 1;
+}
+.hero-badge .lbl {
+font-size: 0.68rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–muted);
+}
+.hero-badge2 {
+position: absolute;
+top: 2rem; right: -2rem;
+background: var(–card);
+border: 1px solid var(–border);
+padding: 0.9rem 1.2rem;
+display: flex; align-items: center; gap: 0.8rem;
+}
+.hero-badge2 .icon { color: var(–gold); font-size: 1.3rem; }
+.hero-badge2 .txt { font-size: 0.72rem; color: var(–muted); line-height: 1.5; }
+.hero-badge2 .txt strong { display: block; color: var(–white); font-size: 0.82rem; }
+
+/* ── SECTION SHARED ── */
+section { padding: 8rem 5vw; }
+.section-tag {
+font-size: 0.68rem;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 0.8rem;
+display: flex; align-items: center; gap: 0.7rem;
+}
+.section-tag::before { content: ‘’; display: block; width: 24px; height: 1px; background: var(–gold); }
+h2 {
+font-family: var(–serif);
+font-size: clamp(2.4rem, 4vw, 4rem);
+font-weight: 300;
+line-height: 1.1;
+color: var(–white);
+}
+h2 em { font-style: italic; color: var(–gold-light); }
+.gold-line {
+width: 48px; height: 1px;
+background: linear-gradient(to right, var(–gold), transparent);
+margin: 2rem 0;
+}
+.divider {
+width: 100%; height: 1px;
+background: linear-gradient(to right, transparent, var(–border), transparent);
+margin: 0;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+background: var(–card);
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+padding: 2.5rem 5vw;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1px;
+}
+.stat-item {
+text-align: center;
+padding: 1rem 2rem;
+position: relative;
+}
+.stat-item:not(:last-child)::after {
+content: ‘’;
+position: absolute; right: 0; top: 20%; bottom: 20%;
+width: 1px; background: var(–border);
+}
+.stat-num {
+font-family: var(–serif);
+font-size: 3rem;
+font-weight: 300;
+color: var(–gold);
+line-height: 1;
+}
+.stat-label {
+font-size: 0.72rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–muted);
+margin-top: 0.4rem;
+}
+
+/* ── ABOUT ── */
+#about {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6vw;
+align-items: center;
+}
+.about-photo-wrap {
+position: relative;
+}
+.about-photo {
+width: 100%;
+aspect-ratio: 4/5;
+background: linear-gradient(160deg, #1a1814 0%, #0d0c09 100%);
+display: flex; align-items: center; justify-content: center;
+position: relative;
+overflow: hidden;
+}
+.about-photo::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 50%;
+background: linear-gradient(to bottom, rgba(201,168,76,0.05), transparent);
+}
+.about-photo svg { width: 35%; opacity: 0.12; }
+.about-accent {
+position: absolute;
+bottom: -1px; right: -1px;
+width: 55%;
+height: 45%;
+border-right: 2px solid var(–gold);
+border-bottom: 2px solid var(–gold);
+}
+.about-accent2 {
+position: absolute;
+top: -1px; left: -1px;
+width: 40%;
+height: 30%;
+border-left: 2px solid rgba(201,168,76,0.35);
+border-top: 2px solid rgba(201,168,76,0.35);
+}
+.about-text p {
+font-size: 1rem;
+line-height: 1.9;
+color: var(–muted);
+margin-bottom: 1.2rem;
+}
+.about-text p strong { color: var(–white); font-weight: 500; }
+.credentials {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 0.8rem; margin-top: 2rem;
+}
+.cred-item {
+display: flex; align-items: flex-start; gap: 0.7rem;
+padding: 0.9rem 1rem;
+border: 1px solid var(–border);
+background: var(–gold-dim);
+}
+.cred-icon { color: var(–gold); font-size: 1rem; margin-top: 0.1rem; flex-shrink: 0; }
+.cred-text { font-size: 0.8rem; color: var(–muted); line-height: 1.45; }
+.cred-text strong { display: block; color: var(–white); font-size: 0.84rem; margin-bottom: 0.15rem; }
+
+/* ── SERVICES ── */
+#services { background: var(–dark); }
+.services-header {
+display: flex; justify-content: space-between; align-items: flex-end;
+margin-bottom: 4rem;
+}
+.packages-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: var(–border);
+border: 1px solid var(–border);
+}
+.package-card {
+background: var(–card);
+padding: 2.8rem 2.2rem;
+position: relative;
+transition: background 0.3s;
+overflow: hidden;
+}
+.package-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: transparent;
+transition: background 0.3s;
+}
+.package-card:hover::before { background: linear-gradient(to right, var(–gold), transparent); }
+.package-card:hover { background: #1a1a1a; }
+.package-card.featured {
+background: linear-gradient(160deg, #1c1a10 0%, var(–card) 100%);
+}
+.package-card.featured::before {
+background: linear-gradient(to right, var(–gold), var(–gold-light), var(–gold));
+}
+.pkg-tier {
+font-size: 0.65rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 0.6rem;
+}
+.pkg-name {
+font-family: var(–serif);
+font-size: 2rem;
+font-weight: 300;
+color: var(–white);
+margin-bottom: 0.4rem;
+}
+.pkg-tagline {
+font-size: 0.82rem;
+color: var(–muted);
+line-height: 1.55;
+margin-bottom: 2rem;
+}
+.pkg-price {
+display: flex; align-items: baseline; gap: 0.3rem;
+margin-bottom: 0.3rem;
+}
+.pkg-price .currency { font-size: 1rem; color: var(–gold); align-self: flex-start; margin-top: 0.5rem; }
+.pkg-price .amount {
+font-family: var(–serif);
+font-size: 3.5rem;
+font-weight: 300;
+color: var(–white);
+line-height: 1;
+}
+.pkg-price .period { font-size: 0.8rem; color: var(–muted); }
+.pkg-line { width: 100%; height: 1px; background: var(–border); margin: 1.8rem 0; }
+.pkg-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.pkg-features li {
+display: flex; align-items: center; gap: 0.7rem;
+font-size: 0.85rem; color: var(–muted); line-height: 1.4;
+}
+.pkg-features li::before {
+content: ‘’;
+flex-shrink: 0;
+width: 5px; height: 5px;
+border-radius: 50%;
+background: var(–gold);
+}
+.pkg-btn {
+display: block;
+text-align: center;
+margin-top: 2.4rem;
+padding: 0.9rem;
+border: 1px solid var(–border);
+color: var(–muted);
+font-size: 0.75rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+text-decoration: none;
+transition: all 0.3s;
+font-family: var(–sans);
+}
+.pkg-btn:hover, .package-card.featured .pkg-btn {
+border-color: var(–gold);
+color: var(–gold);
+background: rgba(201,168,76,0.06);
+}
+.featured-badge {
+position: absolute; top: 1.5rem; right: 1.5rem;
+background: var(–gold);
+color: var(–black);
+font-size: 0.6rem;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+font-weight: 500;
+padding: 0.3rem 0.7rem;
+font-family: var(–sans);
+}
+
+/* ── PHILOSOPHY ── */
+#philosophy {
+background: linear-gradient(135deg, #0d0c09 0%, #0a0a0a 100%);
+text-align: center;
+padding: 7rem 5vw;
+}
+.philosophy-quote {
+font-family: var(–serif);
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 300;
+font-style: italic;
+line-height: 1.3;
+color: var(–white);
+max-width: 900px;
+margin: 0 auto;
+position: relative;
+padding: 3rem 0;
+}
+.philosophy-quote::before, .philosophy-quote::after {
+content: ‘”’;
+font-family: var(–serif);
+font-size: 8rem;
+color: rgba(201,168,76,0.1);
+line-height: 0;
+position: absolute;
+}
+.philosophy-quote::before { top: 2rem; left: -2rem; }
+.philosophy-quote::after { bottom: -1rem; right: -2rem; content: ‘”’; }
+.philosophy-author {
+margin-top: 2rem;
+font-size: 0.72rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials {
+background: var(–dark);
+}
+.testi-header { margin-bottom: 4rem; }
+.testi-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+}
+.testi-card {
+background: var(–card);
+border: 1px solid var(–border);
+padding: 2.4rem 2rem;
+position: relative;
+transition: border-color 0.3s, transform 0.3s;
+}
+.testi-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+.testi-stars {
+display: flex; gap: 0.3rem; margin-bottom: 1.4rem;
+color: var(–gold); font-size: 0.9rem;
+}
+.testi-text {
+font-size: 0.92rem;
+line-height: 1.8;
+color: var(–muted);
+font-style: italic;
+margin-bottom: 1.8rem;
+}
+.testi-author {
+display: flex; align-items: center; gap: 0.9rem;
+border-top: 1px solid var(–border);
+padding-top: 1.4rem;
+}
+.testi-avatar {
+width: 40px; height: 40px;
+background: linear-gradient(135deg, var(–gold-dim), rgba(201,168,76,0.06));
+border: 1px solid var(–border);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-family: var(–serif);
+font-size: 1rem;
+color: var(–gold);
+flex-shrink: 0;
+}
+.testi-info strong { display: block; font-size: 0.85rem; color: var(–white); font-weight: 400; }
+.testi-info span { font-size: 0.72rem; color: var(–muted); }
+.testi-result {
+position: absolute; top: 1.5rem; right: 1.5rem;
+font-size: 0.65rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(–gold);
+border: 1px solid var(–border);
+padding: 0.25rem 0.6rem;
+background: var(–gold-dim);
+}
+
+/* ── FAQ ── */
+#faq { max-width: 800px; margin: 0 auto; }
+.faq-wrap { margin-top: 3rem; }
+.faq-item {
+border-bottom: 1px solid var(–border);
+}
+.faq-q {
+width: 100%;
+background: none;
+border: none;
+color: var(–white);
+font-family: var(–sans);
+font-size: 1rem;
+font-weight: 400;
+text-align: left;
+padding: 1.6rem 0;
+cursor: pointer;
+display: flex; justify-content: space-between; align-items: center;
+gap: 1rem;
+transition: color 0.3s;
+}
+.faq-q:hover { color: var(–gold); }
+.faq-icon {
+width: 22px; height: 22px;
+flex-shrink: 0;
+border: 1px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+font-size: 1rem;
+color: var(–gold);
+transition: transform 0.35s, background 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(–gold-dim); }
+.faq-a {
+font-size: 0.9rem;
+line-height: 1.85;
+color: var(–muted);
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.5s ease, padding 0.3s;
+}
+.faq-item.open .faq-a {
+max-height: 400px;
+padding-bottom: 1.5rem;
+}
+
+/* ── CONTACT ── */
+#contact { background: var(–dark); }
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1.4fr;
+gap: 6vw;
+align-items: start;
+}
+.contact-info h2 { margin-bottom: 1rem; }
+.contact-info p {
+font-size: 0.92rem;
+line-height: 1.8;
+color: var(–muted);
+margin-bottom: 2.5rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1rem; }
+.contact-row {
+display: flex; align-items: center; gap: 1rem;
+font-size: 0.85rem; color: var(–muted);
+}
+.contact-row .icon {
+width: 36px; height: 36px;
+border: 1px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+color: var(–gold); font-size: 0.9rem;
+flex-shrink: 0;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+display: block;
+font-size: 0.68rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+background: var(–card);
+border: 1px solid var(–border);
+color: var(–white);
+font-family: var(–sans);
+font-size: 0.9rem;
+font-weight: 300;
+padding: 0.85rem 1.1rem;
+outline: none;
+transition: border-color 0.3s;
+resize: none;
+-webkit-appearance: none;
+appearance: none;
+}
+.form-group select option { background: var(–card); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+border-color: var(–gold);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(245,240,232,0.2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit {
+width: 100%;
+padding: 1rem;
+background: var(–gold);
+border: none;
+color: var(–black);
+font-family: var(–sans);
+font-size: 0.78rem;
+font-weight: 500;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.3s, transform 0.2s;
+margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(–gold-light); transform: translateY(-2px); }
+.form-success {
+display: none;
+text-align: center;
+padding: 2rem;
+border: 1px solid var(–border);
+background: var(–gold-dim);
+}
+.form-success .check {
+font-size: 2rem; color: var(–gold); margin-bottom: 0.8rem;
+}
+.form-success p { font-size: 0.9rem; color: var(–muted); }
+
+/* ── FOOTER ── */
+footer {
+background: var(–black);
+border-top: 1px solid var(–border);
+padding: 3.5rem 5vw;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 1.5rem;
+}
+.footer-logo {
+font-family: var(–serif);
+font-size: 1.2rem;
+font-weight: 600;
+color: var(–white);
+}
+.footer-logo span { color: var(–gold); }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a {
+font-size: 0.72rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+transition: color 0.3s;
+}
+.footer-links a:hover { color: var(–gold); }
+.footer-copy {
+font-size: 0.72rem;
+color: rgba(245,240,232,0.25);
+letter-spacing: 0.08em;
+}
+.social-links { display: flex; gap: 0.8rem; }
+.social-link {
+width: 34px; height: 34px;
+border: 1px solid var(–border);
+display: flex; align-items: center; justify-content: center;
+color: var(–muted);
+text-decoration: none;
+font-size: 0.75rem;
+transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.social-link:hover { border-color: var(–gold); color: var(–gold); background: var(–gold-dim); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(28px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to   { opacity: 1; }
+}
+.reveal {
+opacity: 0;
+transform: translateY(32px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+#hero { grid-template-columns: 1fr; text-align: center; padding-top: 7rem; }
+.hero-visual { display: none; }
+.hero-actions { justify-content: center; }
+.hero-desc { margin-left: auto; margin-right: auto; }
+.hero-eyebrow { justify-content: center; }
+#about { grid-template-columns: 1fr; }
+.about-photo-wrap { display: none; }
+.services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+.packages-grid { grid-template-columns: 1fr; }
+.testi-grid { grid-template-columns: 1fr; }
+.contact-grid { grid-template-columns: 1fr; }
+.form-row { grid-template-columns: 1fr; }
+.stats-bar { grid-template-columns: 1fr 1fr; }
+.stat-item:nth-child(2)::after { display: none; }
+nav { padding: 1.2rem 1.5rem; }
+.nav-links { display: none; }
+footer { flex-direction: column; text-align: center; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ── NAV ── -->
+
+<nav>
+  <a href="#hero" class="nav-logo">Z<span>.</span>Zallough</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- ── HERO ── -->
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Elite Fitness & Health Coaching</div>
+    <h1>Transform Your<br><em>Body & Mind</em></h1>
+    <p class="hero-desc">
+      Zakaria Zallough is an elite fitness & health coach dedicated to helping driven individuals unlock their peak physical performance — through science-backed methods and uncompromising discipline.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Journey</a>
+      <a href="#services" class="btn-ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        View Packages
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <!-- Placeholder — replace src with real photo -->
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="32" r="20" stroke="#C9A84C" stroke-width="1.5"/>
+          <path d="M10 110 C10 78 90 78 90 110" stroke="#C9A84C" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="hero-badge">
+        <span class="num">200+</span>
+        <span class="lbl">Lives Transformed</span>
+      </div>
+      <div class="hero-badge2">
+        <span class="icon">🏆</span>
+        <div class="txt">
+          <strong>Certified Coach</strong>
+          NASM & Precision Nutrition
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">8+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Clients Coached</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">97%</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+
+<section id="about">
+  <div class="about-photo-wrap reveal">
+    <div class="about-photo">
+      <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="32" r="20" stroke="#C9A84C" stroke-width="1"/>
+        <path d="M10 110 C10 78 90 78 90 110" stroke="#C9A84C" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="about-accent"></div>
+    <div class="about-accent2"></div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag reveal">About Me</div>
+    <h2 class="reveal">The Coach Behind <em>the Results</em></h2>
+    <div class="gold-line reveal"></div>
+    <p class="reveal">
+      My name is <strong>Zakaria Zallough</strong>, and I've spent the last 8 years mastering the art and science of human performance. My approach is built on one conviction: <strong>real transformation is both physical and mental</strong> — you can't have one without the other.
+    </p>
+    <p class="reveal">
+      Growing up competing in athletics, I learned early that <strong>discipline, structure, and the right guidance</strong> are the true catalysts for change. I bring that same competitive mindset to every client I work with, adapting world-class methods to your unique body, lifestyle, and goals.
+    </p>
+    <p class="reveal">
+      Whether you're an executive looking to reclaim your energy, an athlete pushing for the next level, or someone simply ready to invest in themselves — <strong>I build the exact roadmap to get you there.</strong>
+    </p>
+    <div class="credentials reveal">
+      <div class="cred-item">
+        <span class="cred-icon">✦</span>
+        <div class="cred-text"><strong>NASM-CPT</strong>Certified Personal Trainer</div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-icon">✦</span>
+        <div class="cred-text"><strong>Precision Nutrition</strong>Level 2 Coach</div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-icon">✦</span>
+        <div class="cred-text"><strong>Performance Specialist</strong>NSCA-CSCS Certified</div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-icon">✦</span>
+        <div class="cred-text"><strong>Mindset Coach</strong>ICF Accredited Program</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SERVICES ── -->
+
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">Services & Packages</div>
+      <h2>Invest in Your <em>Transformation</em></h2>
+    </div>
+    <p style="max-width:360px; font-size:0.88rem; color:var(--muted); line-height:1.75;">
+      Every package is designed for results. Choose the level of commitment that matches your ambitions.
+    </p>
+  </div>
+  <div class="packages-grid">
+    <!-- ESSENTIAL -->
+    <div class="package-card reveal">
+      <div class="pkg-tier">Tier One</div>
+      <div class="pkg-name">Essential</div>
+      <div class="pkg-tagline">The starting point for those ready to build lasting habits.</div>
+      <div class="pkg-price">
+        <span class="currency">$</span>
+        <span class="amount">249</span>
+        <span class="period">/ month</span>
+      </div>
+      <div class="pkg-line"></div>
+      <ul class="pkg-features">
+        <li>Custom workout program (updated monthly)</li>
+        <li>Basic nutrition guidelines</li>
+        <li>Weekly check-in via message</li>
+        <li>Access to private training app</li>
+        <li>Exercise video library</li>
+        <li>Progress tracking dashboard</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Get Started</a>
+    </div>
+    <!-- ELITE — FEATURED -->
+    <div class="package-card featured reveal">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pkg-tier">Tier Two</div>
+      <div class="pkg-name">Elite</div>
+      <div class="pkg-tagline">The complete system for serious transformation.</div>
+      <div class="pkg-price">
+        <span class="currency">$</span>
+        <span class="amount">549</span>
+        <span class="period">/ month</span>
+      </div>
+      <div class="pkg-line"></div>
+      <ul class="pkg-features">
+        <li>Fully personalized training plan</li>
+        <li>Comprehensive nutrition protocol</li>
+        <li>2× weekly live coaching calls (60 min)</li>
+        <li>Daily accountability & messaging</li>
+        <li>Biweekly body composition reviews</li>
+        <li>Mindset & recovery coaching</li>
+        <li>Priority support — 48h response max</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Get Started</a>
+    </div>
+    <!-- VIP -->
+    <div class="package-card reveal">
+      <div class="pkg-tier">Tier Three</div>
+      <div class="pkg-name">VIP</div>
+      <div class="pkg-tagline">White-glove coaching for executives & high performers.</div>
+      <div class="pkg-price">
+        <span class="currency">$</span>
+        <span class="amount">997</span>
+        <span class="period">/ month</span>
+      </div>
+      <div class="pkg-line"></div>
+      <ul class="pkg-features">
+        <li>1-on-1 daily coaching sessions</li>
+        <li>Bespoke training & nutrition plan</li>
+        <li>Unlimited calls & direct WhatsApp</li>
+        <li>Lifestyle & stress management coaching</li>
+        <li>Supplement & lab results review</li>
+        <li>Monthly in-depth performance report</li>
+        <li>24/7 priority access to Zakaria</li>
+      </ul>
+      <a href="#contact" class="pkg-btn">Apply Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHILOSOPHY ── -->
+
+<section id="philosophy">
+  <div class="philosophy-quote reveal">
+    Your body keeps the score of every choice you make. Choose excellence — not as an event, but as a standard.
+  </div>
+  <div class="philosophy-author reveal">— Zakaria Zallough</div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+
+<section id="testimonials">
+  <div class="testi-header">
+    <div class="section-tag reveal">Client Results</div>
+    <h2 class="reveal">Real People. <em>Real Transformations.</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-result">−22 lbs</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Zakaria completely changed the way I think about fitness. In 12 weeks I lost 22 pounds, but more than that — I gained the confidence and habits I'll keep for life. The personalization is unreal."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div class="testi-info">
+          <strong>Sarah M.</strong>
+          <span>Marketing Director — 3-month Elite program</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-result">+18% strength</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a competitive athlete I was skeptical. Zakaria's approach to performance training is elite-level — I PR'd in every lift within 8 weeks and my recovery is better than it's ever been."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">K</div>
+        <div class="testi-info">
+          <strong>Karim R.</strong>
+          <span>Semi-Pro Athlete — VIP Program</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-result">−15 lbs</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I tried every program out there. What Zakaria offers is different — it's not just a plan, it's a full transformation of your mindset and lifestyle. Worth every penny of the VIP package."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">L</div>
+        <div class="testi-info">
+          <strong>Laura T.</strong>
+          <span>CEO & Entrepreneur — VIP Program</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-result">90-day reset</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My energy levels, sleep, and focus transformed completely. The nutrition coaching alone was a game-changer. Zakaria is responsive, knowledgeable, and genuinely invested in your success."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div class="testi-info">
+          <strong>Adam B.</strong>
+          <span>Software Engineer — Elite Program</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-result">Post-injury</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"After my back injury I thought I'd never train properly again. Zakaria designed a program that got me stronger than before the injury. His expertise and patience are extraordinary."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">N</div>
+        <div class="testi-info">
+          <strong>Nadia F.</strong>
+          <span>Teacher — Essential Program</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-result">−28 lbs</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"6 months with Zakaria and I dropped 28 pounds while building real muscle. The daily accountability and check-ins make all the difference. He never lets you settle for less than your best."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div class="testi-info">
+          <strong>Marcus D.</strong>
+          <span>Financial Advisor — Elite Program</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FAQ ── -->
+
+<section id="faq">
+  <div class="section-tag reveal">FAQ</div>
+  <h2 class="reveal">Frequently <em>Asked Questions</em></h2>
+  <div class="gold-line reveal"></div>
+  <div class="faq-wrap">
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How does online coaching work?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        After a free strategy call, I create a fully custom program tailored to your goals, schedule, and fitness level. Everything is delivered through our private coaching app — including your workouts, nutrition plan, progress tracking, and direct messaging with me. You also receive scheduled video calls depending on your package.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do I need a gym membership?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Not necessarily. I design programs for gym, home gym, and home-based training alike. During our initial consultation, we'll discuss what equipment you have access to and I'll build a program that maximizes results with whatever you have available.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What results can I realistically expect?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Results vary based on your starting point, goals, and consistency — but most clients see significant changes in body composition and energy levels within the first 4–6 weeks. Over 90 days, clients on the Elite and VIP programs typically experience 10–28 lbs of fat loss, meaningful muscle gain, and dramatically improved energy, sleep, and mental clarity.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What if I have an injury or health condition?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Every program is built around your individual situation. I work with clients recovering from injuries, with chronic conditions, or significant physical limitations. During our intake process, you'll share your full health history and I'll design a program that is both safe and highly effective for your specific circumstances.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is there a minimum commitment period?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        I require a minimum 3-month commitment for all programs. Real transformation takes time, and the most meaningful changes happen between weeks 8 and 12. This minimum ensures you experience genuine, lasting results rather than a quick-fix that fades.
+      </div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I get started?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Simply fill in the contact form below or click "Book a Call" in the navigation. We'll schedule a free 30-minute strategy session where I'll learn about your goals, assess whether we're a great fit, and walk you through the right program for you. There's zero pressure — just clarity.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag reveal">Get in Touch</div>
+      <h2 class="reveal">Ready to Begin <em>Your Journey?</em></h2>
+      <div class="gold-line reveal"></div>
+      <p class="reveal">
+        Take the first step toward the best version of yourself. Fill out the form and I'll personally reach out within 24 hours to schedule your free strategy call.
+      </p>
+      <div class="contact-details">
+        <div class="contact-row reveal">
+          <div class="icon">✉</div>
+          <span>zakaria@zalloughcoaching.com</span>
+        </div>
+        <div class="contact-row reveal">
+          <div class="icon">📱</div>
+          <span>Available via WhatsApp & Telegram</span>
+        </div>
+        <div class="contact-row reveal">
+          <div class="icon">🌍</div>
+          <span>Online Coaching — Available Worldwide</span>
+        </div>
+        <div class="contact-row reveal">
+          <div class="icon">🕐</div>
+          <span>Response within 24 hours, guaranteed</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Program of Interest</label>
+          <select required>
+            <option value="" disabled selected>Select a package</option>
+            <option>Essential — $249/month</option>
+            <option>Elite — $549/month</option>
+            <option>VIP — $997/month</option>
+            <option>Not sure yet — need advice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Main Goal</label>
+          <select>
+            <option value="" disabled selected>What do you want to achieve?</option>
+            <option>Lose body fat</option>
+            <option>Build muscle & strength</option>
+            <option>Improve athletic performance</option>
+            <option>Improve overall health & energy</option>
+            <option>Post-injury recovery</option>
+            <option>Complete lifestyle transformation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Me About Yourself</label>
+          <textarea rows="4" placeholder="Share your current situation, goals, or any questions you have..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message & Book Free Call →</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✦</div>
+        <h3 style="font-family: var(--serif); font-weight: 300; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--gold);">Message Received</h3>
+        <p>Thank you for reaching out. Zakaria will personally respond within 24 hours to schedule your free strategy call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footer-logo">Z<span>.</span>Zallough</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="social-links">
+    <a href="#" class="social-link" title="Instagram">IG</a>
+    <a href="#" class="social-link" title="YouTube">YT</a>
+    <a href="#" class="social-link" title="LinkedIn">in</a>
+  </div>
+  <div class="footer-copy">© 2025 Zakaria Zallough Coaching. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const siblings = Array.from(e.target.parentElement.children).filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('visible'), idx * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── FAQ ──
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── FORM SUBMIT ──
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // ── NAV SCROLL TINT ──
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(8,8,8,0.97)';
+      nav.style.borderBottomColor = 'rgba(201,168,76,0.14)';
+    } else {
+      nav.style.background = '';
+      nav.style.borderBottomColor = '';
+    }
+  });
+</script>
+
+</body>
+</html>
